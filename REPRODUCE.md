@@ -53,7 +53,7 @@ configuration produced a given directory.
 | 10 | `python tools/build_s7_s9_tables.py` | Additional files 7, 9, 10 | < 1 min |
 | 11 | `python tools/build_s10_s11_tables.py` | Additional files 11, 12 | < 1 min |
 | 12 | `python tools/build_s4_s6_tables.py` | Additional files 4, 6 | ~2 min |
-| 13 | `python make_submission_figs.py` | `figures/Fig1`–`Fig8` (600 dpi, composite single files) | ~1 min |
+| 13 | `python make_submission_figs.py` | `figures/Fig1`–`Fig8` and `FigS1` (600 dpi RGB PNG + vector PDF, composite single files) | ~1 min |
 | 14 | `python tools/fix_pfasstruct_derived_columns.py --apply` | repairs the inventory's derived columns (idempotent; a no-op on a corrected file) | ~2 min |
 
 Steps 9–12 are pure re-projections of artefacts written by steps 2–8, so they cost

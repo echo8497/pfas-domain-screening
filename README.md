@@ -76,7 +76,7 @@ acceptance of any licence terms beyond those of the dependencies.
 ├── results_published_qmsa*/    external-dataset validation
 ├── results_audit/              provenance and consistency audits
 ├── tools/                      table builders, provenance checkers, payload parser
-├── figures/                    Fig. 1–8 (600 dpi, composite single files)
+├── figures/                    Fig. 1–8 and Fig. S1 (600 dpi RGB PNG + vector PDF)
 └── supplementary_tables/       Additional files 1–12 as shipped to the journal
 ```
 
@@ -135,7 +135,7 @@ python tools/make_supplementary_tables.py   # Additional files 1-3
 python tools/build_s7_s9_tables.py          # Additional files 7, 9, 10
 python tools/build_s10_s11_tables.py        # Additional files 11, 12
 python tools/build_s4_s6_tables.py          # Additional files 4, 6
-python make_submission_figs.py              # figures/Fig1..Fig8
+python make_submission_figs.py              # figures/Fig1..Fig8 (+ Fig. S1), PNG and PDF
 ```
 
 ### 4.5 Everything at once
@@ -162,3 +162,10 @@ extend to the third-party inputs described in `DATA_SOURCES.md`.
 
 See `CITATION.cff`. If you use the candidate list, please cite the manuscript and
 the archived release (DOI in `CITATION.cff`).
+
+### 7.1 Version history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1 | 2026-11-03 | Figures redrawn to the journal's figure specification: no titles embedded in the image, RGB without an alpha channel, rendered width ≤ 170 mm, and a vector PDF shipped alongside every PNG. `make_submission_figs.py` now resolves the flat repository layout, so it runs from the repository root as documented (in 1.0.0 it resolved `<parent-of-repo>/code`). Figure content, panels and every plotted value are unchanged. |
+| 1.0.0 | 2026-10-20 | First archived release, matching the submitted manuscript. |

@@ -31,8 +31,8 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-ROOT = Path(__file__).resolve().parents[1]
-CODE = ROOT / "code"
+ROOT = Path(__file__).resolve().parent
+CODE = ROOT   # flat release layout: scripts and results share the root
 OUT = ROOT / "figures"
 OUT.mkdir(exist_ok=True)
 
@@ -53,9 +53,43 @@ plt.rcParams.update({
     "savefig.dpi": 600,
     "savefig.bbox": "tight",
     "savefig.pad_inches": 0.02,
+    "savefig.facecolor": "white",
+    "savefig.transparent": False,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
 })
+
+# BMC/J. Cheminformatics final-PDF figure width is 85 mm (half) or 170 mm
+# (full page); figures are resized to these widths in production, so a
+# submission file wider than 170 mm would shrink its type below design size.
+MAX_WIDTH_PX = int(round(170 / 25.4 * 600))   # 170 mm at 600 dpi = 4016 px
+
+
+def _save(fig, stem: str) -> None:
+    """Save one figure as PNG (600 dpi, flattened RGB) and vector PDF.
+
+    BMC accepts PNG but asks that vector figures be submitted as PDF where
+    possible; both are written so the upload slot can take either. The PNG is
+    flattened onto white because an RGBA alpha channel is rendered black by
+    some production workflows. The rendered width is checked against the
+    170 mm full-page standard and the failure is loud, not a silent shrink.
+    """
+    png = OUT / f"{stem}.png"
+    fig.savefig(png)
+    fig.savefig(OUT / f"{stem}.pdf")
+    plt.close(fig)
+
+    from PIL import Image  # local import: only needed at save time
+    im = Image.open(png)
+    if im.mode != "RGB":
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[3] if im.mode == "RGBA" else None)
+        bg.save(png, dpi=(600, 600))
+        im = bg
+    if im.size[0] > MAX_WIDTH_PX:
+        raise SystemExit(
+            f"{stem}: rendered width {im.size[0] / 600 * 25.4:.1f} mm exceeds "
+            "the 170 mm BMC full-page figure width; reduce figsize and rerun")
 
 # Colour-blind-safe qualitative palette (Okabe–Ito)
 CB = {
@@ -144,10 +178,9 @@ def fig1() -> None:
             ha="center", va="center", style="italic",
             bbox=dict(fc="white", ec="none", pad=1.0))
 
-    ax.text(5.0, 4.80, "Workflow of the applicability-domain and read-across analysis",
-            ha="center", fontsize=9, fontweight="bold")
-    fig.savefig(OUT / "Fig1_workflow.png")
-    plt.close(fig)
+    # No embedded title: BMC requires figure titles/legends in the manuscript,
+    # not in the graphic file (the legend lives in the submission text).
+    _save(fig, "Fig1_workflow")
     print("  Fig. 1  workflow")
 
 
@@ -170,7 +203,7 @@ def fig2(D) -> None:
     counts_panel["A"] = 1012 - 6 - 946 - 60
     pct_panel = {k: 100.0 * v / 1012 for k, v in counts_panel.items()}
 
-    fig = plt.figure(figsize=(7.4, 5.6))
+    fig = plt.figure(figsize=(7.2, 5.45))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.35], hspace=0.45, wspace=0.28)
 
     def donut(ax, pct, title, n_total):
@@ -216,8 +249,7 @@ def fig2(D) -> None:
         if k == 0:
             ax.set_ylabel("Value", fontsize=7.4)
 
-    fig.savefig(OUT / "Fig2_chemical_space_partition.png")
-    plt.close(fig)
+    _save(fig, "Fig2_chemical_space_partition")
     print("  Fig. 2  chemical-space partition")
 
 
@@ -295,8 +327,7 @@ def fig3(D) -> None:
     axr.set_axisbelow(True)
     axr.set_title("b  Criterion-dependent outcome", loc="left", fontsize=8.5, pad=8)
 
-    fig.savefig(OUT / "Fig3_anchor_ad_verdicts.png")
-    plt.close(fig)
+    _save(fig, "Fig3_anchor_ad_verdicts")
     print("  Fig. 3  anchor AD verdicts")
 
 
@@ -407,8 +438,7 @@ def fig4(D) -> None:
     ax.grid(axis="y", lw=0.3, color="#EEEEEE")
     ax.set_axisbelow(True)
 
-    fig.savefig(OUT / "Fig4_leakage_auroc.png")
-    plt.close(fig)
+    _save(fig, "Fig4_leakage_auroc")
     print(f"  Fig. 4  leakage AUROC ({len(d)} endpoints, mean Δ {mu:+.3f}, "
           f"positive {npos}/{len(d)})")
 
@@ -439,12 +469,10 @@ def fig5(D) -> None:
     ax.set_xlim(0.05, 0.95)
     ax.set_ylim(0.15, 1.05)
     ax.legend(frameon=False, fontsize=6.6, loc="lower left", markerscale=0.6)
-    ax.set_title(f"Structural concern versus novelty for {len(c):,} candidates",
-                 loc="left", fontsize=8.5)
     ax.grid(lw=0.3, color="#EEEEEE")
     ax.set_axisbelow(True)
-    fig.savefig(OUT / "Fig5_concern_vs_novelty.png")
-    plt.close(fig)
+    # No embedded title: the legend in the manuscript carries it (BMC rule).
+    _save(fig, "Fig5_concern_vs_novelty")
     print(f"  Fig. 5  concern vs novelty (n = {len(c):,})")
 
 
@@ -501,8 +529,7 @@ def fig6(D) -> None:
     axp.grid(axis="x", lw=0.3, color="#EEEEEE")
     axp.set_axisbelow(True)
 
-    fig.savefig(OUT / "Fig6_family_by_tier.png")
-    plt.close(fig)
+    _save(fig, "Fig6_family_by_tier")
     print("  Fig. 6  family composition")
 
 
@@ -535,11 +562,10 @@ def fig7(D) -> None:
     ax.set_xticks(range(0, 16, 3))
     ax.set_yticks(range(0, 5))
     ax.legend(frameon=False, fontsize=6.6, loc="upper right", markerscale=0.6)
-    ax.set_title("Design space of the candidate alternatives", loc="left", fontsize=8.5)
     ax.grid(lw=0.3, color="#EEEEEE")
     ax.set_axisbelow(True)
-    fig.savefig(OUT / "Fig7_design_space.png")
-    plt.close(fig)
+    # No embedded title: the legend in the manuscript carries it (BMC rule).
+    _save(fig, "Fig7_design_space")
     print("  Fig. 7  design space")
 
 
@@ -548,7 +574,7 @@ def fig8(D) -> None:
     c = D["cand"].copy()
     sc = D["screen"].copy()
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.0),
+    fig, axes = plt.subplots(1, 3, figsize=(6.8, 2.8),
                              gridspec_kw={"width_ratios": [1.45, 1, 1]})
 
     # a) p_max distributions
@@ -569,11 +595,14 @@ def fig8(D) -> None:
             linewidth=0.3, density=True, alpha=0.75,
             label=f"Candidates (n = {len(c):,})")
     ax.axvline(p99, color=CB["dark"], ls="--", lw=0.9)
-    ax.text(p99 + 0.02, ax.get_ylim()[1] * 0.80, f"99th pct {p99:.3f}",
+    # Label the threshold under the legend block (upper right), not at 80%
+    # height, where it collided with the third legend entry.
+    ax.text(p99 + 0.02, ax.get_ylim()[1] * 0.52, f"99th pct {p99:.3f}",
             fontsize=6.2, color=CB["dark"])
     ax.set_xlabel("Maximum predicted activity probability", fontsize=7.2)
     ax.set_ylabel("Density", fontsize=7.2)
-    ax.legend(frameon=False, fontsize=6.0, loc="upper right")
+    ax.legend(frameon=True, framealpha=1.0, edgecolor="none", fontsize=6.0,
+              loc="upper right")
     ax.set_title("a  Predicted probability", loc="left", fontsize=8.2)
     ax.grid(axis="y", lw=0.3, color="#EEEEEE")
     ax.set_axisbelow(True)
@@ -610,8 +639,7 @@ def fig8(D) -> None:
     ax.set_axisbelow(True)
 
     fig.tight_layout()
-    fig.savefig(OUT / "Fig8_model_blindspot.png")
-    plt.close(fig)
+    _save(fig, "Fig8_model_blindspot")
     print("  Fig. 8  model blind spot")
 
 
@@ -642,7 +670,7 @@ def figS1(D) -> None:
              ("scaffold", "Murcko scaffold", CB["orange"]),
              ("random", "Random", CB["red"])]
 
-    fig = plt.figure(figsize=(7.4, 6.6))
+    fig = plt.figure(figsize=(5.75, 5.3))
     gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.26)
 
     def paired(ax, metric, lo, hi, title, xlabel, show_labels):
@@ -692,8 +720,7 @@ def figS1(D) -> None:
     ax.set_yticklabels(d["endpoint"], fontsize=6.0)
     ax.set_ylim(-0.8, len(d) - 0.2)
     ax.set_xlabel("Random $-$ cluster-out", fontsize=7.5)
-    ax.set_title(f"c  Optimism in AUPRC and MCC ({int((d_au > 0).sum())}/{len(d)} "
-                 f"and {int((d_mc > 0).sum())}/{len(d)} positive)", loc="left", fontsize=8.5)
+    ax.set_title("c  Optimism in AUPRC and MCC", loc="left", fontsize=8.5)
     ax.legend(loc="lower right", frameon=True, framealpha=0.95, edgecolor="none",
               fontsize=6.2)
     ax.grid(axis="x", lw=0.3, color="#EEEEEE")
@@ -717,22 +744,19 @@ def figS1(D) -> None:
     ax.set_xticklabels(lab, fontsize=6.6, rotation=22, ha="right",
                        rotation_mode="anchor")
     ax.set_ylabel("Value (best model)", fontsize=7.5)
-    ax.set_ylim(0, 0.85)
+    ax.set_ylim(0, 0.95)   # headroom keeps the legend clear of the baseline label
     base = float(ab.loc[ab["feature_set"] == "2D+FP", "AUROC"].iloc[0])
     ax.axhline(base, color=CB["dark"], ls=":", lw=0.9)
     ax.text(0.98, base + 0.015, f"2D+FP baseline {base:.3f}", transform=ax.get_yaxis_transform(),
             ha="right", fontsize=6.0, color=CB["dark"])
-    ax.set_title(f"d  QMSA ablation, {prim} (no feature set improves AUROC)",
-                 loc="left", fontsize=8.5)
+    ax.set_title(f"d  QMSA ablation, {prim}", loc="left", fontsize=8.5)
     ax.legend(loc="upper right", frameon=True, framealpha=0.95, edgecolor="none",
               fontsize=6.4, ncol=3)
     ax.grid(axis="y", lw=0.3, color="#EEEEEE")
     ax.set_axisbelow(True)
 
-    p = OUT / "FigS1_endpoint_metrics_and_ablation.png"
-    fig.savefig(p)
-    plt.close(fig)
-    print(f"  Fig. S1  -> {p.name}")
+    _save(fig, "FigS1_endpoint_metrics_and_ablation")
+    print("  Fig. S1  endpoint metrics and ablation")
 
 
 if __name__ == "__main__":
