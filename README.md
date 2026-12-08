@@ -2,7 +2,7 @@
 
 Code and derived tables for the manuscript
 
-> **Criterion-dependent applicability-domain assessment of PFAS bioactivity machine learning reveals gaps in replacement-chemical space**
+> **Criterion-dependent applicability-domain assessment of machine-learning models for PFAS bioactivity reveals a coverage gap between the labelled panel and replacement chemical space**
 
 The study screens all 19,767 unique structures of the United States Environmental
 Protection Agency **PFASSTRUCT V6** suspect list against a 26-endpoint PFAS
@@ -27,7 +27,7 @@ third-party input datasets; those are retrieved from their published sources (se
 | Label permutation confirms genuine signal (primary endpoint, p = 0.0196) | `run_pipeline.py --multi-task` (permutation block) |
 | AD verdicts are criterion-dependent: kNN 17/20, range 20/20, leverage 4/20, Mahalanobis 3/20, class coverage 0/20, consensus 0/20 | `screen_domain.py` + `analyze_screen.py` |
 | Only 6 of 1,012 panel substances (0.6%) occupy replacement chemical space, versus 2,468 of 19,767 inventory structures (12.5%) | `screen_alternatives.py` |
-| 2,390 candidate alternatives (Tier I 100; 239 regrettable-substitution flags) | `screen_alternatives.py` + `analyze_alternatives.py` |
+| 2,389 candidate alternatives (Tier I 100; 238 potential regrettable-substitution flags) | `screen_alternatives.py` + `analyze_alternatives.py` |
 | External QMSA descriptor dataset reproduces the effect (Δ = +0.049, p = 0.0099) | `run_published_qmsa.py` |
 
 ## 2. Requirements
@@ -69,14 +69,14 @@ acceptance of any licence terms beyond those of the dependencies.
 │   ├── pfas_chengng.csv        bioactivity panel — NOT shipped; see DATA_SOURCES.md
 │   └── raw/                    published QMSA descriptors — NOT shipped
 ├── results_screen_v6/          screening outputs, incl. per-structure AD verdicts
-├── results_alternatives/       chemical-space partition + the 2,390-candidate list
+├── results_alternatives/       chemical-space partition + the 2,389-candidate list
 ├── results_real_multitask/     multi-endpoint leakage benchmark
 ├── results_real_PCBA686978/    single-endpoint benchmark + QMSA ablation
 ├── results_multitask_3splits/  multi-endpoint benchmark under all three splits
 ├── results_published_qmsa*/    external-dataset validation
 ├── results_audit/              provenance and consistency audits
 ├── tools/                      table builders, provenance checkers, payload parser
-├── figures/                    Fig. 1–8 and Fig. S1 (600 dpi RGB PNG + vector PDF)
+├── figures/                    Fig. 1–8 (600 dpi, composite single files)
 └── supplementary_tables/       Additional files 1–12 as shipped to the journal
 ```
 
@@ -135,7 +135,7 @@ python tools/make_supplementary_tables.py   # Additional files 1-3
 python tools/build_s7_s9_tables.py          # Additional files 7, 9, 10
 python tools/build_s10_s11_tables.py        # Additional files 11, 12
 python tools/build_s4_s6_tables.py          # Additional files 4, 6
-python make_submission_figs.py              # figures/Fig1..Fig8 (+ Fig. S1), PNG and PDF
+python make_submission_figs.py              # figures/Fig1..Fig8
 ```
 
 ### 4.5 Everything at once
@@ -162,10 +162,3 @@ extend to the third-party inputs described in `DATA_SOURCES.md`.
 
 See `CITATION.cff`. If you use the candidate list, please cite the manuscript and
 the archived release (DOI in `CITATION.cff`).
-
-### 7.1 Version history
-
-| Version | Date | Change |
-|---|---|---|
-| 1.0.1 | 2026-11-03 | Figures redrawn to the journal's figure specification: no titles embedded in the image, RGB without an alpha channel, rendered width ≤ 170 mm, and a vector PDF shipped alongside every PNG. `make_submission_figs.py` now resolves the flat repository layout, so it runs from the repository root as documented (in 1.0.0 it resolved `<parent-of-repo>/code`). Figure content, panels and every plotted value are unchanged. |
-| 1.0.0 | 2026-10-20 | First archived release, matching the submitted manuscript. |

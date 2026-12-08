@@ -234,6 +234,18 @@ def build_s8() -> None:
     assert cum == audit["n_candidates"], f"chain does not close: {cum} != {audit['n_candidates']}"
     add("sum", "total removed from region B", "region B", audit["n_removed_from_B"], cum,
         "ordered sum of steps 1-5; must not be compared with the inventory-wide totals below")
+    # 2026-12-07 curation step: one isotopically labelled internal standard
+    # (DTXSID001376254, d4-13C2 6:2 FTS) was removed AFTER the chemical screen,
+    # because isotope identity is not encoded by the structural fingerprint.
+    # This is a curation decision, not one of the five chemical removal rules,
+    # so it is recorded as a separate step and the released list is 2,389.
+    assert cum == 2390, f"curation step expects 2390 screening survivors, got {cum}"
+    cum -= 1
+    add("6", "curation: isotopically labelled internal standard removed "
+              "(DTXSID001376254, d4-13C2 6:2 FTS)", "released list", 1, cum,
+        "post-screen curation, NOT a chemical removal rule; isotope identity is not "
+        "encoded by the fingerprint, so the record cannot be screened as a distinct structure")
+    assert cum == 2389, f"released list must be 2389, got {cum}"
 
     # Inventory-wide descriptive totals — explicitly NOT mutually exclusive.
     wi_rows = [

@@ -1,17 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this software or the candidate list it releases, please cite both the archived release and the accompanying manuscript."
-title: "pfas-domain-screening: Criterion-dependent applicability-domain assessment of PFAS bioactivity machine learning reveals gaps in replacement-chemical space"
-version: "1.0.1"
-date-released: "2026-11-03"
+title: "pfas-domain-screening: Criterion-dependent applicability-domain assessment of machine-learning models for PFAS bioactivity reveals a coverage gap between the labelled panel and replacement chemical space"
+version: "1.0.2"
+date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/echo8497/pfas-domain-screening"
-doi: "10.5281/zenodo.23903118"
-url: "https://doi.org/10.5281/zenodo.23903118"
 abstract: >-
   Screens all 19,767 unique structures of the US EPA PFASSTRUCT V6 suspect list
   against a 26-endpoint PFAS bioactivity panel, quantifies how far the panel's
   applicability domain extends over replacement chemistry under five different
-  criteria, and releases a tiered read-across priority list of 2,390 candidate
+  criteria, and releases a tiered read-across priority list of 2,389 candidate
   replacement-space chemicals.
 keywords:
   - per- and polyfluoroalkyl substances
@@ -27,4 +25,3 @@ authors:
     given-names: "Qian"
     affiliation: "School of Public Health, Ningxia Medical University, No. 1160 Shengli Street, Xingqing District, Yinchuan, Ningxia 750004, China"
     email: "liq0907@163.com"
-

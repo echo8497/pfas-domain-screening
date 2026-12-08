@@ -181,7 +181,9 @@ def readme_sheet(n_all, n_s1, n_s2, overlap, stats):
         ("Candidate substrate",
          "Chemical space B of the inventory (PFAS replacement chemical space), n = 2,468 structures; "
          "after exclusion of training-set members, known/marketed substitutes and near-duplicates, "
-         "n = 2,390 candidates."),
+         "n = 2,390 candidates; one isotopically labelled internal standard (a d4-13C2 6:2 FTS "
+         "analogue, DTXSID001376254) was additionally removed at curation, giving a final "
+         f"read-across list of n = {n_all} candidates."),
         ("Scoring",
          "ALT_SCORE = 0.35 x novelty (1 - maximum similarity to the bioactivity panel) "
          "+ 0.20 x read-across score + 0.45 x structural concern, where structural concern = "

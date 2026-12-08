@@ -26,8 +26,8 @@
     "entailment": "ad_consensus = in_maha & in_range & in_class; region B 中 in_class 为 0，故 ad_consensus 必为 0。region B ⟹ ¬consensus 由 criterion (e) 的定义蕴含，不是独立经验发现。"
   },
   "alt_score": {
-    "n": 2390,
-    "max_abs_deviation": 2.220446049250313e-16,
+    "n": 2389,
+    "max_abs_deviation": 0.0,
     "weights": {
       "novelty": 0.35,
       "readacross": 0.2,
@@ -96,16 +96,16 @@
     }
   },
   "flag": {
-    "condition_i": 244,
-    "condition_ii": 2390,
-    "condition_iii": 2293,
-    "i_and_iii": 239,
-    "all_three": 239,
-    "stored": 239,
+    "condition_i": 243,
+    "condition_ii": 2389,
+    "condition_iii": 2292,
+    "i_and_iii": 238,
+    "all_three": 238,
+    "stored": 238,
     "ii_vacuous": true,
     "flag_by_tier": {
       "II": 89,
-      "III": 77,
+      "III": 76,
       "I": 73
     },
     "rules": {
@@ -122,13 +122,13 @@
       "high_perfluorinated_share": "min(1, 2*n_PFC/n_C) >= 0.50 (equivalent to n_PFC/n_C >= 0.25)"
     },
     "counts": {
-      "short_chain_CF2_le_5": 1706,
+      "short_chain_CF2_le_5": 1705,
       "ether_containing": 1498,
-      "ionisable": 1209,
-      "high_perfluorinated_share": 2205
+      "ionisable": 1208,
+      "high_perfluorinated_share": 2204
     },
     "tier1_mean_markers": 3.64,
-    "all_mean_markers": 2.769,
+    "all_mean_markers": 2.7689,
     "ms_ready_source_column": "smiles_ms_ready (PFASSTRUCT V6 record field, copied verbatim)"
   }
 }

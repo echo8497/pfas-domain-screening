@@ -98,7 +98,7 @@ CB = {
     "yellow": "#F0E442", "grey": "#999999", "dark": "#333333",
 }
 TIER_COLOR = {"I": CB["red"], "II": CB["orange"], "III": CB["blue"]}
-TIER_LABEL = {"I": "Tier I (n = 100)", "II": "Tier II (n = 400)", "III": "Tier III (n = 1,890)"}
+TIER_LABEL = {"I": "Tier I (n = 100)", "II": "Tier II (n = 400)", "III": "Tier III (n = 1,889)"}
 
 
 def tier_code(s: pd.Series) -> pd.Series:
@@ -152,7 +152,7 @@ def fig1() -> None:
         (5.05, 2.50, 1.95, 1.15, "Five AD criteria\n+ consensus domain", "#E4DFEC"),
         (5.05, 0.45, 1.95, 1.15, "Chemical-space\npartition (A/B/C/D)", "#FFF2CC"),
         (7.55, 2.50, 2.30, 1.15, "Model priority list\n98 structures\n(98.0% ring-bearing)", "#F2DCDB"),
-        (7.55, 0.45, 2.30, 1.15, "Read-across list\n2,390 candidates\n(Tier I = 100)", "#D6E4F0"),
+        (7.55, 0.45, 2.30, 1.15, "Read-across list\n2,389 candidates\n(Tier I = 100)", "#D6E4F0"),
     ]
     for x, y, w, h, txt, c in boxes:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.06",

@@ -44,7 +44,7 @@ configuration produced a given directory.
 | 1 | `python fetch_pfasstruct.py` | `data/pfasstruct_v6.csv` (19,767 rows) | 2–5 min (network) |
 | 2 | `python screen_domain.py` | `results_screen_v6/` — `screen_all.csv` (per-structure AD verdicts for all 19,767), `domain_coverage.csv`, `reference_pfas_predictions.csv`, `pca_coords.csv` | ~8 min |
 | 3 | `python analyze_screen.py` | screening tables and figures | < 1 min |
-| 4 | `python screen_alternatives.py` | `results_alternatives/` — chemical-space partition, the 2,390-candidate list, Tier I, regrettable substitutions | < 1 min |
+| 4 | `python screen_alternatives.py` | `results_alternatives/` — chemical-space partition, the 2,389-candidate list, Tier I, regrettable substitutions | < 1 min |
 | 5 | `python analyze_alternatives.py` | candidate-list statistics, family composition | < 1 min |
 | 6 | `python run_pipeline.py --input data/pfas_chengng.csv --multi-task --n-perm 50 --perm-endpoint PCBA-686978 --outdir results_multitask_3splits` | `multitask_metrics.csv` (22 endpoints × 3 splitting strategies), `permutation_aurocs.csv`, `run_meta.json` | ~20 min |
 | 7 | `python run_pipeline.py --input data/pfas_chengng.csv --endpoint PCBA-686978 --qmsa --ablation --sigma-profile --models LR,RF --folds 5 --repeats 3 --n-perm 50 --outdir results_real_PCBA686978` | single-endpoint metrics under all three splits, QMSA ablation table, σ-profile output | ~7 min |
@@ -53,7 +53,7 @@ configuration produced a given directory.
 | 10 | `python tools/build_s7_s9_tables.py` | Additional files 7, 9, 10 | < 1 min |
 | 11 | `python tools/build_s10_s11_tables.py` | Additional files 11, 12 | < 1 min |
 | 12 | `python tools/build_s4_s6_tables.py` | Additional files 4, 6 | ~2 min |
-| 13 | `python make_submission_figs.py` | `figures/Fig1`–`Fig8` and `FigS1` (600 dpi RGB PNG + vector PDF, composite single files) | ~1 min |
+| 13 | `python make_submission_figs.py` | `figures/Fig1`–`Fig8` (600 dpi, composite single files) | ~1 min |
 | 14 | `python tools/fix_pfasstruct_derived_columns.py --apply` | repairs the inventory's derived columns (idempotent; a no-op on a corrected file) | ~2 min |
 
 Steps 9–12 are pure re-projections of artefacts written by steps 2–8, so they cost
@@ -83,7 +83,8 @@ drawn from.
 ```bash
 python tools/audit_candidate_counts.py
 ```
-Re-derives the removal chain 2,468 − (9 + 21 + 2 + 0 + 46) = 2,390 and prints the
+Re-derives the removal chain 2,468 − (9 + 21 + 2 + 0 + 46) = 2,390 screening survivors,
+minus one curated isotopically labelled internal standard = 2,389 released candidates, and prints the
 per-step counts. The steps are an ordered, mutually exclusive set difference, so
 summing the individual condition counts across the whole inventory gives a
 different — and wrong — total.

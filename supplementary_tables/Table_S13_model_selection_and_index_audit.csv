@@ -54,6 +54,193 @@ model_selection,PCBA-2551,AUROC (fixed SVM),0.7034,,no selection; sensitivity an
 model_selection,PCBA-2551,AUPRC (outer / nested),0.3659 / 0.3138,,AUPRC is the primary measure and is never a maximum over families
 model_selection,PCBA-2551,MCC (outer / nested),0.3001 / 0.2696,,MCC at a fixed 0.5 threshold
 model_selection,PCBA-2551,families chosen across nested folds,"{""LR"": 5, ""RF"": 10}",folds,
+model_selection,PCBA-504332,n_labeled / n_pos / n_clusters,704 / 39 / 123,substances,
+model_selection,PCBA-504332,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-504332,AUROC (outer-fold selection),0.6745,,mean of per-fold values
+model_selection,PCBA-504332,AUROC (nested selection),0.6209,,family re-selected inside every outer training set
+model_selection,PCBA-504332,selection bias in AUROC,0.0536,,outer-fold minus nested
+model_selection,PCBA-504332,AUROC (fixed LR),0.5409,,no selection; sensitivity analysis
+model_selection,PCBA-504332,AUROC (fixed RF),0.6745,,no selection; sensitivity analysis
+model_selection,PCBA-504332,AUROC (fixed SVM),0.5704,,no selection; sensitivity analysis
+model_selection,PCBA-504332,AUPRC (outer / nested),0.1443 / 0.1308,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-504332,MCC (outer / nested),-0.0021 / -0.0091,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-504332,families chosen across nested folds,"{""LR"": 3, ""RF"": 12}",folds,
+model_selection,PCBA-504339,n_labeled / n_pos / n_clusters,720 / 18 / 132,substances,
+model_selection,PCBA-504339,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-504339,AUROC (outer-fold selection),0.5967,,mean of per-fold values
+model_selection,PCBA-504339,AUROC (nested selection),0.576,,family re-selected inside every outer training set
+model_selection,PCBA-504339,selection bias in AUROC,0.0207,,outer-fold minus nested
+model_selection,PCBA-504339,AUROC (fixed LR),0.5788,,no selection; sensitivity analysis
+model_selection,PCBA-504339,AUROC (fixed RF),0.5967,,no selection; sensitivity analysis
+model_selection,PCBA-504339,AUROC (fixed SVM),0.565,,no selection; sensitivity analysis
+model_selection,PCBA-504339,AUPRC (outer / nested),0.1076 / 0.0771,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-504339,MCC (outer / nested),-0.0045 / -0.0095,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-504339,families chosen across nested folds,"{""LR"": 4, ""RF"": 10, ""SVM"": 1}",folds,
+model_selection,PCBA-504444,n_labeled / n_pos / n_clusters,541 / 38 / 119,substances,
+model_selection,PCBA-504444,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-504444,AUROC (outer-fold selection),0.7006,,mean of per-fold values
+model_selection,PCBA-504444,AUROC (nested selection),0.6831,,family re-selected inside every outer training set
+model_selection,PCBA-504444,selection bias in AUROC,0.0174,,outer-fold minus nested
+model_selection,PCBA-504444,AUROC (fixed LR),0.6837,,no selection; sensitivity analysis
+model_selection,PCBA-504444,AUROC (fixed RF),0.7006,,no selection; sensitivity analysis
+model_selection,PCBA-504444,AUROC (fixed SVM),0.6884,,no selection; sensitivity analysis
+model_selection,PCBA-504444,AUPRC (outer / nested),0.2476 / 0.2414,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-504444,MCC (outer / nested),0.1215 / 0.1397,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-504444,families chosen across nested folds,"{""LR"": 2, ""RF"": 13}",folds,
+model_selection,PCBA-504467,n_labeled / n_pos / n_clusters,558 / 22 / 114,substances,
+model_selection,PCBA-504467,family retained on outer-fold AUROC,SVM,,the pipeline convention reported in Table 1
+model_selection,PCBA-504467,AUROC (outer-fold selection),0.6742,,mean of per-fold values
+model_selection,PCBA-504467,AUROC (nested selection),0.6517,,family re-selected inside every outer training set
+model_selection,PCBA-504467,selection bias in AUROC,0.0225,,outer-fold minus nested
+model_selection,PCBA-504467,AUROC (fixed LR),0.6509,,no selection; sensitivity analysis
+model_selection,PCBA-504467,AUROC (fixed RF),0.6641,,no selection; sensitivity analysis
+model_selection,PCBA-504467,AUROC (fixed SVM),0.6742,,no selection; sensitivity analysis
+model_selection,PCBA-504467,AUPRC (outer / nested),0.2382 / 0.1776,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-504467,MCC (outer / nested),0.1127 / 0.1555,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-504467,families chosen across nested folds,"{""LR"": 7, ""RF"": 8}",folds,
+model_selection,PCBA-540276,n_labeled / n_pos / n_clusters,456 / 20 / 109,substances,
+model_selection,PCBA-540276,family retained on outer-fold AUROC,LR,,the pipeline convention reported in Table 1
+model_selection,PCBA-540276,AUROC (outer-fold selection),0.7211,,mean of per-fold values
+model_selection,PCBA-540276,AUROC (nested selection),0.7059,,family re-selected inside every outer training set
+model_selection,PCBA-540276,selection bias in AUROC,0.0151,,outer-fold minus nested
+model_selection,PCBA-540276,AUROC (fixed LR),0.7211,,no selection; sensitivity analysis
+model_selection,PCBA-540276,AUROC (fixed RF),0.623,,no selection; sensitivity analysis
+model_selection,PCBA-540276,AUROC (fixed SVM),0.7076,,no selection; sensitivity analysis
+model_selection,PCBA-540276,AUPRC (outer / nested),0.2181 / 0.2025,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-540276,MCC (outer / nested),0.0735 / 0.0635,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-540276,families chosen across nested folds,"{""LR"": 11, ""RF"": 2, ""SVM"": 2}",folds,
+model_selection,PCBA-588855,n_labeled / n_pos / n_clusters,622 / 47 / 132,substances,
+model_selection,PCBA-588855,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-588855,AUROC (outer-fold selection),0.8128,,mean of per-fold values
+model_selection,PCBA-588855,AUROC (nested selection),0.7958,,family re-selected inside every outer training set
+model_selection,PCBA-588855,selection bias in AUROC,0.017,,outer-fold minus nested
+model_selection,PCBA-588855,AUROC (fixed LR),0.6939,,no selection; sensitivity analysis
+model_selection,PCBA-588855,AUROC (fixed RF),0.8128,,no selection; sensitivity analysis
+model_selection,PCBA-588855,AUROC (fixed SVM),0.7477,,no selection; sensitivity analysis
+model_selection,PCBA-588855,AUPRC (outer / nested),0.3309 / 0.3068,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-588855,MCC (outer / nested),0.0801 / 0.0641,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-588855,families chosen across nested folds,"{""LR"": 1, ""RF"": 13, ""SVM"": 1}",folds,
+model_selection,PCBA-624296,n_labeled / n_pos / n_clusters,589 / 39 / 127,substances,
+model_selection,PCBA-624296,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-624296,AUROC (outer-fold selection),0.6921,,mean of per-fold values
+model_selection,PCBA-624296,AUROC (nested selection),0.6921,,family re-selected inside every outer training set
+model_selection,PCBA-624296,selection bias in AUROC,0.0,,outer-fold minus nested
+model_selection,PCBA-624296,AUROC (fixed LR),0.5673,,no selection; sensitivity analysis
+model_selection,PCBA-624296,AUROC (fixed RF),0.6921,,no selection; sensitivity analysis
+model_selection,PCBA-624296,AUROC (fixed SVM),0.6564,,no selection; sensitivity analysis
+model_selection,PCBA-624296,AUPRC (outer / nested),0.1637 / 0.1637,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-624296,MCC (outer / nested),0.0247 / 0.0247,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-624296,families chosen across nested folds,"{""RF"": 15}",folds,
+model_selection,PCBA-624417,n_labeled / n_pos / n_clusters,574 / 34 / 125,substances,
+model_selection,PCBA-624417,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-624417,AUROC (outer-fold selection),0.6729,,mean of per-fold values
+model_selection,PCBA-624417,AUROC (nested selection),0.6489,,family re-selected inside every outer training set
+model_selection,PCBA-624417,selection bias in AUROC,0.024,,outer-fold minus nested
+model_selection,PCBA-624417,AUROC (fixed LR),0.6621,,no selection; sensitivity analysis
+model_selection,PCBA-624417,AUROC (fixed RF),0.6729,,no selection; sensitivity analysis
+model_selection,PCBA-624417,AUROC (fixed SVM),0.6606,,no selection; sensitivity analysis
+model_selection,PCBA-624417,AUPRC (outer / nested),0.1864 / 0.1705,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-624417,MCC (outer / nested),0.0774 / 0.0879,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-624417,families chosen across nested folds,"{""LR"": 5, ""RF"": 10}",folds,
+model_selection,PCBA-651635,n_labeled / n_pos / n_clusters,674 / 35 / 135,substances,
+model_selection,PCBA-651635,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-651635,AUROC (outer-fold selection),0.8337,,mean of per-fold values
+model_selection,PCBA-651635,AUROC (nested selection),0.8216,,family re-selected inside every outer training set
+model_selection,PCBA-651635,selection bias in AUROC,0.0121,,outer-fold minus nested
+model_selection,PCBA-651635,AUROC (fixed LR),0.7586,,no selection; sensitivity analysis
+model_selection,PCBA-651635,AUROC (fixed RF),0.8337,,no selection; sensitivity analysis
+model_selection,PCBA-651635,AUROC (fixed SVM),0.7813,,no selection; sensitivity analysis
+model_selection,PCBA-651635,AUPRC (outer / nested),0.4293 / 0.3888,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-651635,MCC (outer / nested),0.2360 / 0.2168,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-651635,families chosen across nested folds,"{""LR"": 2, ""RF"": 12, ""SVM"": 1}",folds,
+model_selection,PCBA-686970,n_labeled / n_pos / n_clusters,677 / 39 / 136,substances,
+model_selection,PCBA-686970,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-686970,AUROC (outer-fold selection),0.7348,,mean of per-fold values
+model_selection,PCBA-686970,AUROC (nested selection),0.6818,,family re-selected inside every outer training set
+model_selection,PCBA-686970,selection bias in AUROC,0.053,,outer-fold minus nested
+model_selection,PCBA-686970,AUROC (fixed LR),0.6687,,no selection; sensitivity analysis
+model_selection,PCBA-686970,AUROC (fixed RF),0.7348,,no selection; sensitivity analysis
+model_selection,PCBA-686970,AUROC (fixed SVM),0.7053,,no selection; sensitivity analysis
+model_selection,PCBA-686970,AUPRC (outer / nested),0.2073 / 0.1882,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-686970,MCC (outer / nested),0.0410 / 0.0325,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-686970,families chosen across nested folds,"{""LR"": 5, ""RF"": 10}",folds,
+model_selection,PCBA-686978,n_labeled / n_pos / n_clusters,652 / 214 / 142,substances,
+model_selection,PCBA-686978,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-686978,AUROC (outer-fold selection),0.7724,,mean of per-fold values
+model_selection,PCBA-686978,AUROC (nested selection),0.7684,,family re-selected inside every outer training set
+model_selection,PCBA-686978,selection bias in AUROC,0.004,,outer-fold minus nested
+model_selection,PCBA-686978,AUROC (fixed LR),0.6884,,no selection; sensitivity analysis
+model_selection,PCBA-686978,AUROC (fixed RF),0.7724,,no selection; sensitivity analysis
+model_selection,PCBA-686978,AUROC (fixed SVM),0.7655,,no selection; sensitivity analysis
+model_selection,PCBA-686978,AUPRC (outer / nested),0.6316 / 0.6284,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-686978,MCC (outer / nested),0.4063 / 0.3800,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-686978,families chosen across nested folds,"{""RF"": 12, ""SVM"": 3}",folds,
+model_selection,PCBA-686979,n_labeled / n_pos / n_clusters,667 / 170 / 140,substances,
+model_selection,PCBA-686979,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-686979,AUROC (outer-fold selection),0.7646,,mean of per-fold values
+model_selection,PCBA-686979,AUROC (nested selection),0.7538,,family re-selected inside every outer training set
+model_selection,PCBA-686979,selection bias in AUROC,0.0108,,outer-fold minus nested
+model_selection,PCBA-686979,AUROC (fixed LR),0.7061,,no selection; sensitivity analysis
+model_selection,PCBA-686979,AUROC (fixed RF),0.7646,,no selection; sensitivity analysis
+model_selection,PCBA-686979,AUROC (fixed SVM),0.7646,,no selection; sensitivity analysis
+model_selection,PCBA-686979,AUPRC (outer / nested),0.5574 / 0.5616,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-686979,MCC (outer / nested),0.2884 / 0.2841,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-686979,families chosen across nested folds,"{""RF"": 7, ""SVM"": 8}",folds,
+model_selection,PCBA-720504,n_labeled / n_pos / n_clusters,788 / 22 / 145,substances,
+model_selection,PCBA-720504,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-720504,AUROC (outer-fold selection),0.5823,,mean of per-fold values
+model_selection,PCBA-720504,AUROC (nested selection),0.5311,,family re-selected inside every outer training set
+model_selection,PCBA-720504,selection bias in AUROC,0.0512,,outer-fold minus nested
+model_selection,PCBA-720504,AUROC (fixed LR),0.5561,,no selection; sensitivity analysis
+model_selection,PCBA-720504,AUROC (fixed RF),0.5823,,no selection; sensitivity analysis
+model_selection,PCBA-720504,AUROC (fixed SVM),0.5337,,no selection; sensitivity analysis
+model_selection,PCBA-720504,AUPRC (outer / nested),0.0989 / 0.0574,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-720504,MCC (outer / nested),-0.0021 / -0.0057,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-720504,families chosen across nested folds,"{""LR"": 7, ""RF"": 8}",folds,
+model_selection,PCBA-720579,n_labeled / n_pos / n_clusters,484 / 15 / 117,substances,
+model_selection,PCBA-720579,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-720579,AUROC (outer-fold selection),0.661,,mean of per-fold values
+model_selection,PCBA-720579,AUROC (nested selection),0.6412,,family re-selected inside every outer training set
+model_selection,PCBA-720579,selection bias in AUROC,0.0198,,outer-fold minus nested
+model_selection,PCBA-720579,AUROC (fixed LR),0.6155,,no selection; sensitivity analysis
+model_selection,PCBA-720579,AUROC (fixed RF),0.661,,no selection; sensitivity analysis
+model_selection,PCBA-720579,AUROC (fixed SVM),0.5071,,no selection; sensitivity analysis
+model_selection,PCBA-720579,AUPRC (outer / nested),0.3248 / 0.3348,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-720579,MCC (outer / nested),0.1231 / 0.3129,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-720579,families chosen across nested folds,"{""LR"": 10, ""RF"": 5}",folds,
+model_selection,PCBA-720580,n_labeled / n_pos / n_clusters,559 / 26 / 128,substances,
+model_selection,PCBA-720580,family retained on outer-fold AUROC,LR,,the pipeline convention reported in Table 1
+model_selection,PCBA-720580,AUROC (outer-fold selection),0.8013,,mean of per-fold values
+model_selection,PCBA-720580,AUROC (nested selection),0.7922,,family re-selected inside every outer training set
+model_selection,PCBA-720580,selection bias in AUROC,0.0091,,outer-fold minus nested
+model_selection,PCBA-720580,AUROC (fixed LR),0.8013,,no selection; sensitivity analysis
+model_selection,PCBA-720580,AUROC (fixed RF),0.7775,,no selection; sensitivity analysis
+model_selection,PCBA-720580,AUROC (fixed SVM),0.7388,,no selection; sensitivity analysis
+model_selection,PCBA-720580,AUPRC (outer / nested),0.2595 / 0.2893,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-720580,MCC (outer / nested),0.2288 / 0.2413,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-720580,families chosen across nested folds,"{""LR"": 9, ""RF"": 4, ""SVM"": 2}",folds,
+model_selection,PCBA-884,n_labeled / n_pos / n_clusters,100 / 43 / 15,substances,
+model_selection,PCBA-884,family retained on outer-fold AUROC,LR,,the pipeline convention reported in Table 1
+model_selection,PCBA-884,AUROC (outer-fold selection),0.7023,,mean of per-fold values
+model_selection,PCBA-884,AUROC (nested selection),0.6356,,family re-selected inside every outer training set
+model_selection,PCBA-884,selection bias in AUROC,0.0667,,outer-fold minus nested
+model_selection,PCBA-884,AUROC (fixed LR),0.7023,,no selection; sensitivity analysis
+model_selection,PCBA-884,AUROC (fixed RF),0.5883,,no selection; sensitivity analysis
+model_selection,PCBA-884,AUROC (fixed SVM),0.695,,no selection; sensitivity analysis
+model_selection,PCBA-884,AUPRC (outer / nested),0.6094 / 0.5538,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-884,MCC (outer / nested),-0.0362 / -0.0556,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-884,families chosen across nested folds,"{""LR"": 11, ""RF"": 4}",folds,
+model_selection,PCBA-891,n_labeled / n_pos / n_clusters,100 / 26 / 15,substances,
+model_selection,PCBA-891,family retained on outer-fold AUROC,RF,,the pipeline convention reported in Table 1
+model_selection,PCBA-891,AUROC (outer-fold selection),0.5465,,mean of per-fold values
+model_selection,PCBA-891,AUROC (nested selection),0.5465,,family re-selected inside every outer training set
+model_selection,PCBA-891,selection bias in AUROC,0.0,,outer-fold minus nested
+model_selection,PCBA-891,AUROC (fixed LR),0.4984,,no selection; sensitivity analysis
+model_selection,PCBA-891,AUROC (fixed RF),0.5465,,no selection; sensitivity analysis
+model_selection,PCBA-891,AUROC (fixed SVM),0.5234,,no selection; sensitivity analysis
+model_selection,PCBA-891,AUPRC (outer / nested),0.2676 / 0.2676,,AUPRC is the primary measure and is never a maximum over families
+model_selection,PCBA-891,MCC (outer / nested),-0.0250 / -0.0250,,MCC at a fixed 0.5 threshold
+model_selection,PCBA-891,families chosen across nested folds,"{""RF"": 14, ""SVM"": 1}",folds,
 random_replicates,PCBA-1461,"AUROC, random split seed 42",0.7417,,family retained: SVM
 random_replicates,PCBA-1461,"AUROC, random split seed 43",0.723,,family retained: RF
 random_replicates,PCBA-1461,"AUROC, random split seed 44",0.7716,,family retained: RF
@@ -79,6 +266,91 @@ random_replicates,PCBA-2551,"AUROC, random split seed 43",0.806,,family retained
 random_replicates,PCBA-2551,"AUROC, random split seed 44",0.8119,,family retained: SVM
 random_replicates,PCBA-2551,"AUROC, random split seed 45",0.8247,,family retained: RF
 random_replicates,PCBA-2551,"AUROC, random split seed 46",0.8226,,family retained: RF
+random_replicates,PCBA-504332,"AUROC, random split seed 42",0.7553,,family retained: RF
+random_replicates,PCBA-504332,"AUROC, random split seed 43",0.7281,,family retained: SVM
+random_replicates,PCBA-504332,"AUROC, random split seed 44",0.7695,,family retained: RF
+random_replicates,PCBA-504332,"AUROC, random split seed 45",0.7617,,family retained: RF
+random_replicates,PCBA-504332,"AUROC, random split seed 46",0.772,,family retained: SVM
+random_replicates,PCBA-504339,"AUROC, random split seed 42",0.7682,,family retained: RF
+random_replicates,PCBA-504339,"AUROC, random split seed 43",0.7417,,family retained: RF
+random_replicates,PCBA-504339,"AUROC, random split seed 44",0.7709,,family retained: RF
+random_replicates,PCBA-504339,"AUROC, random split seed 45",0.7953,,family retained: RF
+random_replicates,PCBA-504339,"AUROC, random split seed 46",0.8049,,family retained: RF
+random_replicates,PCBA-504444,"AUROC, random split seed 42",0.8655,,family retained: SVM
+random_replicates,PCBA-504444,"AUROC, random split seed 43",0.7882,,family retained: SVM
+random_replicates,PCBA-504444,"AUROC, random split seed 44",0.7952,,family retained: SVM
+random_replicates,PCBA-504444,"AUROC, random split seed 45",0.798,,family retained: SVM
+random_replicates,PCBA-504444,"AUROC, random split seed 46",0.8338,,family retained: RF
+random_replicates,PCBA-504467,"AUROC, random split seed 42",0.6545,,family retained: LR
+random_replicates,PCBA-504467,"AUROC, random split seed 43",0.5312,,family retained: RF
+random_replicates,PCBA-504467,"AUROC, random split seed 44",0.687,,family retained: RF
+random_replicates,PCBA-504467,"AUROC, random split seed 45",0.6418,,family retained: RF
+random_replicates,PCBA-504467,"AUROC, random split seed 46",0.6329,,family retained: RF
+random_replicates,PCBA-540276,"AUROC, random split seed 42",0.7428,,family retained: SVM
+random_replicates,PCBA-540276,"AUROC, random split seed 43",0.7488,,family retained: SVM
+random_replicates,PCBA-540276,"AUROC, random split seed 44",0.7004,,family retained: LR
+random_replicates,PCBA-540276,"AUROC, random split seed 45",0.7533,,family retained: SVM
+random_replicates,PCBA-540276,"AUROC, random split seed 46",0.7463,,family retained: SVM
+random_replicates,PCBA-588855,"AUROC, random split seed 42",0.8397,,family retained: RF
+random_replicates,PCBA-588855,"AUROC, random split seed 43",0.8155,,family retained: RF
+random_replicates,PCBA-588855,"AUROC, random split seed 44",0.8421,,family retained: RF
+random_replicates,PCBA-588855,"AUROC, random split seed 45",0.8128,,family retained: RF
+random_replicates,PCBA-588855,"AUROC, random split seed 46",0.8488,,family retained: RF
+random_replicates,PCBA-624296,"AUROC, random split seed 42",0.7417,,family retained: SVM
+random_replicates,PCBA-624296,"AUROC, random split seed 43",0.7756,,family retained: SVM
+random_replicates,PCBA-624296,"AUROC, random split seed 44",0.7642,,family retained: RF
+random_replicates,PCBA-624296,"AUROC, random split seed 45",0.7862,,family retained: SVM
+random_replicates,PCBA-624296,"AUROC, random split seed 46",0.7805,,family retained: RF
+random_replicates,PCBA-624417,"AUROC, random split seed 42",0.7101,,family retained: RF
+random_replicates,PCBA-624417,"AUROC, random split seed 43",0.7408,,family retained: LR
+random_replicates,PCBA-624417,"AUROC, random split seed 44",0.7345,,family retained: RF
+random_replicates,PCBA-624417,"AUROC, random split seed 45",0.7839,,family retained: RF
+random_replicates,PCBA-624417,"AUROC, random split seed 46",0.7748,,family retained: RF
+random_replicates,PCBA-651635,"AUROC, random split seed 42",0.943,,family retained: RF
+random_replicates,PCBA-651635,"AUROC, random split seed 43",0.9396,,family retained: RF
+random_replicates,PCBA-651635,"AUROC, random split seed 44",0.9517,,family retained: RF
+random_replicates,PCBA-651635,"AUROC, random split seed 45",0.9533,,family retained: RF
+random_replicates,PCBA-651635,"AUROC, random split seed 46",0.9434,,family retained: RF
+random_replicates,PCBA-686970,"AUROC, random split seed 42",0.844,,family retained: RF
+random_replicates,PCBA-686970,"AUROC, random split seed 43",0.8339,,family retained: RF
+random_replicates,PCBA-686970,"AUROC, random split seed 44",0.8363,,family retained: RF
+random_replicates,PCBA-686970,"AUROC, random split seed 45",0.8478,,family retained: RF
+random_replicates,PCBA-686970,"AUROC, random split seed 46",0.8484,,family retained: RF
+random_replicates,PCBA-686978,"AUROC, random split seed 42",0.8536,,family retained: RF
+random_replicates,PCBA-686978,"AUROC, random split seed 43",0.859,,family retained: RF
+random_replicates,PCBA-686978,"AUROC, random split seed 44",0.8503,,family retained: RF
+random_replicates,PCBA-686978,"AUROC, random split seed 45",0.8562,,family retained: RF
+random_replicates,PCBA-686978,"AUROC, random split seed 46",0.8692,,family retained: SVM
+random_replicates,PCBA-686979,"AUROC, random split seed 42",0.8767,,family retained: SVM
+random_replicates,PCBA-686979,"AUROC, random split seed 43",0.8783,,family retained: SVM
+random_replicates,PCBA-686979,"AUROC, random split seed 44",0.873,,family retained: SVM
+random_replicates,PCBA-686979,"AUROC, random split seed 45",0.872,,family retained: SVM
+random_replicates,PCBA-686979,"AUROC, random split seed 46",0.8832,,family retained: SVM
+random_replicates,PCBA-720504,"AUROC, random split seed 42",0.696,,family retained: RF
+random_replicates,PCBA-720504,"AUROC, random split seed 43",0.6715,,family retained: RF
+random_replicates,PCBA-720504,"AUROC, random split seed 44",0.6803,,family retained: RF
+random_replicates,PCBA-720504,"AUROC, random split seed 45",0.6955,,family retained: RF
+random_replicates,PCBA-720504,"AUROC, random split seed 46",0.6579,,family retained: LR
+random_replicates,PCBA-720579,"AUROC, random split seed 42",0.684,,family retained: SVM
+random_replicates,PCBA-720579,"AUROC, random split seed 43",0.8002,,family retained: RF
+random_replicates,PCBA-720579,"AUROC, random split seed 44",0.7946,,family retained: RF
+random_replicates,PCBA-720579,"AUROC, random split seed 45",0.7416,,family retained: LR
+random_replicates,PCBA-720579,"AUROC, random split seed 46",0.8257,,family retained: RF
+random_replicates,PCBA-720580,"AUROC, random split seed 42",0.8362,,family retained: LR
+random_replicates,PCBA-720580,"AUROC, random split seed 43",0.8371,,family retained: RF
+random_replicates,PCBA-720580,"AUROC, random split seed 44",0.8246,,family retained: RF
+random_replicates,PCBA-720580,"AUROC, random split seed 45",0.8287,,family retained: SVM
+random_replicates,PCBA-720580,"AUROC, random split seed 46",0.8377,,family retained: LR
+random_replicates,PCBA-884,"AUROC, random split seed 42",0.8721,,family retained: LR
+random_replicates,PCBA-884,"AUROC, random split seed 43",0.8732,,family retained: LR
+random_replicates,PCBA-884,"AUROC, random split seed 44",0.8811,,family retained: LR
+random_replicates,PCBA-884,"AUROC, random split seed 45",0.9059,,family retained: LR
+random_replicates,PCBA-884,"AUROC, random split seed 46",0.9025,,family retained: RF
+random_replicates,PCBA-891,"AUROC, random split seed 42",0.6698,,family retained: RF
+random_replicates,PCBA-891,"AUROC, random split seed 43",0.6223,,family retained: RF
+random_replicates,PCBA-891,"AUROC, random split seed 44",0.6708,,family retained: RF
+random_replicates,PCBA-891,"AUROC, random split seed 45",0.6289,,family retained: RF
+random_replicates,PCBA-891,"AUROC, random split seed 46",0.5824,,family retained: LR
 region_by_criterion,"all 19,767",in_range inside — region A,0.7591,share,1153 structures
 region_by_criterion,"all 19,767",in_range inside — region B,0.9007,share,2223 structures
 region_by_criterion,"all 19,767",in_range inside — region C,0.9394,share,6025 structures
@@ -116,11 +388,11 @@ region_by_criterion,"all 19,767",knn_any inside — region D,0.2276,share,2132 s
 region_by_criterion,"all 19,767",knn_any inside — all regions,0.3828,share,7566 structures
 region_by_criterion,region B,maximum class support in region B,2,panel substances,"criterion (e) requires >= 5; no region-B structure can therefore pass (e), and consensus = range & maha & class is 0/2,468 by construction"
 region_by_criterion,region A,structures inside the class-coverage criterion,0,structures,region A is likewise excluded from the consensus domain by construction
-alt_score_check,"all 2,390",candidates recomputed,2390,structures,
-alt_score_check,"all 2,390",maximum absolute deviation from released ALT_SCORE,2.22e-16,score units,"components recomputed from n_PFC, n_C, n_ether_O, s_panel, s_anchor"
-alt_score_check,"all 2,390",weight sum,1.0,,0.35 + 0.20 + 0.45
-alt_score_check,"all 2,390","components in [0,1]",True,bool,
-alt_score_check,"all 2,390",persistence-proxy sensitivity (Spearman vs unsaturating fraction),0.9272,rho,ranking is highly correlated but tier membership is not; see Section 4.2
+alt_score_check,"all 2,389",candidates recomputed,2389,structures,
+alt_score_check,"all 2,389",maximum absolute deviation from released ALT_SCORE,0.00e+00,score units,"components recomputed from n_PFC, n_C, n_ether_O, s_panel, s_anchor"
+alt_score_check,"all 2,389",weight sum,1.0,,0.35 + 0.20 + 0.45
+alt_score_check,"all 2,389","components in [0,1]",True,bool,
+alt_score_check,"all 2,389",persistence-proxy sensitivity (Spearman vs unsaturating fraction),0.9272,rho,ranking is highly correlated but tier membership is not; see Section 4.2
 alt_score_check,top 100,Tier I overlap under the two persistence definitions,55,of 100,
 alt_score_check,top 100,"leading family under persistence = min(1, 2 n_PFC/n_C)",67,of 100,Ether-type PFAA (carboxylic acid)
 alt_score_check,top 100,"short-chain share under persistence = min(1, 2 n_PFC/n_C)",0.87,share,
@@ -128,14 +400,14 @@ alt_score_check,top 100,"ether-containing share under persistence = min(1, 2 n_P
 alt_score_check,top 100,leading family under persistence = n_PFC/n_C,40,of 100,Ether-type PFAA (carboxylic acid)
 alt_score_check,top 100,short-chain share under persistence = n_PFC/n_C,0.84,share,
 alt_score_check,top 100,ether-containing share under persistence = n_PFC/n_C,0.68,share,
-alt_score_check,"all 2,390",range of novelty,0.4091 to 0.8372,,missing values: 0
-alt_score_check,"all 2,390",range of readacross,0.0 to 0.9915,,missing values: 0
-alt_score_check,"all 2,390",range of persistence,0.1429 to 1.0,,missing values: 0
-alt_score_check,"all 2,390",range of mobility,0.15 to 1.0,,missing values: 0
-alt_score_check,"all 2,390",range of concern,0.2855 to 1.0,,missing values: 0
-alt_score_check,"all 2,390",range of ALT_SCORE,0.4136 to 0.8571,,missing values: 0
-flag_redundancy,"all 2,390",condition (i) anchor similarity >= 0.45,244,candidates,
-flag_redundancy,"all 2,390",condition (ii) panel similarity < 0.60,2390,candidates,"satisfied by construction: the same <0.60 cutoff is part of the candidate selection filter, so the condition cannot exclude anything within the list"
-flag_redundancy,"all 2,390",condition (iii) structural concern >= 0.60,2293,candidates,
-flag_redundancy,"all 2,390",(i) and (iii),239,candidates,"equals the flagged set, confirming that (ii) is vacuous"
-flag_redundancy,"all 2,390",flagged candidates released,239,candidates,Tier I: 73; Tier II: 89; Tier III: 77
+alt_score_check,"all 2,389",range of novelty,0.4091 to 0.8372,,missing values: 0
+alt_score_check,"all 2,389",range of readacross,0.0 to 0.9915,,missing values: 0
+alt_score_check,"all 2,389",range of persistence,0.1429 to 1.0,,missing values: 0
+alt_score_check,"all 2,389",range of mobility,0.15 to 1.0,,missing values: 0
+alt_score_check,"all 2,389",range of concern,0.2855 to 1.0,,missing values: 0
+alt_score_check,"all 2,389",range of ALT_SCORE,0.4136 to 0.8571,,missing values: 0
+flag_redundancy,"all 2,389",condition (i) anchor similarity >= 0.45,243,candidates,
+flag_redundancy,"all 2,389",condition (ii) panel similarity < 0.60,2389,candidates,"satisfied by construction: the same <0.60 cutoff is part of the candidate selection filter, so the condition cannot exclude anything within the list"
+flag_redundancy,"all 2,389",condition (iii) structural concern >= 0.60,2292,candidates,
+flag_redundancy,"all 2,389",(i) and (iii),238,candidates,"equals the flagged set, confirming that (ii) is vacuous"
+flag_redundancy,"all 2,389",flagged candidates released,238,candidates,Tier I: 73; Tier II: 89; Tier III: 76

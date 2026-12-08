@@ -6,6 +6,7 @@
 4,C2. near-duplicate of a labelled panel structure (Tanimoto ≥ 0.99),region B,0.0,2436.0,mutually exclusive removal 4 of 5
 5,C3. chemically covered by the labelled panel (maximum similarity ≥ 0.60),region B,46.0,2390.0,mutually exclusive removal 5 of 5
 sum,total removed from region B,region B,78.0,2390.0,ordered sum of steps 1-5; must not be compared with the inventory-wide totals below
+6,"curation: isotopically labelled internal standard removed (DTXSID001376254, d4-13C2 6:2 FTS)",released list,1.0,2389.0,"post-screen curation, NOT a chemical removal rule; isotope identity is not encoded by the fingerprint, so the record cannot be screened as a distinct structure"
 W1,exact matches to a labelled panel structure,"whole inventory — DESCRIPTIVE ONLY, NOT SEQUENTIAL",58.0,,"overlaps with other rows of this block and with the region-B chain; these counts must not be summed, and no combination of them reproduces the region-B removal count"
 W2,near-duplicates of a labelled panel structure (Tanimoto ≥ 0.99),"whole inventory — DESCRIPTIVE ONLY, NOT SEQUENTIAL",111.0,,"overlaps with other rows of this block and with the region-B chain; these counts must not be summed, and no combination of them reproduces the region-B removal count"
 W3,near-identical to an anchor substance (Tanimoto ≥ 0.95),"whole inventory — DESCRIPTIVE ONLY, NOT SEQUENTIAL",107.0,,"overlaps with other rows of this block and with the region-B chain; these counts must not be summed, and no combination of them reproduces the region-B removal count"

@@ -1,17 +1,18 @@
 {
-  "n_endpoints": 1,
-  "elapsed_s": 216.2,
+  "n_endpoints": 22,
+  "elapsed_s": 2364.3,
   "protocol": {
     "folds": 5,
     "cluster_out_repeats": 3,
     "seed": 42,
     "min_pos": 15,
-    "models": [
+    "families": [
       "LR",
       "RF",
       "SVM"
     ],
     "inner_selection": "cluster-out, 5 folds, 1 repeat, seed 42",
+    "metric_aggregation": "mean of per-fold values",
     "random_seeds": [
       42,
       43,
@@ -35,8 +36,7 @@
         202,
         202
       ],
-      "max_fold_size_deviation": 0.003,
-      "n_folds_nonempty": 5
+      "max_fold_size_deviation": 0.003
     },
     {
       "key": "murcko scaffold groups (panel)",
@@ -52,27 +52,62 @@
         202,
         202
       ],
-      "max_fold_size_deviation": 0.003,
-      "n_folds_nonempty": 5
+      "max_fold_size_deviation": 0.003
     }
   ],
-  "AUROC_outer_mean": 0.6352,
-  "AUROC_nested_mean": 0.4189,
-  "AUROC_outer_median": 0.6352,
-  "AUROC_nested_median": 0.4189,
-  "bias_mean": 0.2163,
-  "bias_median": 0.2163,
-  "bias_min": 0.2163,
-  "bias_max": 0.2163,
-  "bias_positive_count": 1,
-  "AUPRC_bias_mean": 0.016,
-  "MCC_bias_mean": 0.0033,
-  "deltaAUROC_strategy": {},
+  "AUROC_selected_mean": 0.7134,
+  "AUROC_nested_mean": 0.6844,
+  "AUROC_selected_median": 0.7117,
+  "AUROC_nested_median": 0.6825,
+  "bias_mean": 0.029,
+  "bias_median": 0.0202,
+  "bias_min": 0.0,
+  "bias_max": 0.0843,
+  "bias_positive_count": 19,
+  "AUPRC_bias_mean": 0.0142,
+  "MCC_bias_mean": -0.0043,
+  "family_selected_counts": {
+    "RF": 16,
+    "LR": 5,
+    "SVM": 1
+  },
+  "total_family_fit_errors": 12,
+  "n_endpoints_with_fit_errors": 2,
+  "family_means": {
+    "LR": {
+      "AUROC": 0.6596,
+      "AUPRC": 0.242,
+      "MCC": 0.1292,
+      "Brier": 0.0978
+    },
+    "RF": {
+      "AUROC": 0.6982,
+      "AUPRC": 0.298,
+      "MCC": 0.1221,
+      "Brier": 0.0744
+    },
+    "SVM": {
+      "AUROC": 0.6627,
+      "AUPRC": 0.2552,
+      "MCC": 0.0827,
+      "Brier": 0.0739
+    }
+  },
+  "primary": {
+    "AUROC": 0.7724,
+    "AUPRC": 0.6316,
+    "MCC": 0.4063,
+    "nested_AUROC": 0.7684,
+    "nested_AUPRC": 0.6284,
+    "nested_MCC": 0.38,
+    "selected_family": "RF",
+    "nested_picks": "{\"RF\": 12, \"SVM\": 3}"
+  },
   "random_replicates": {
     "n_seeds": 5,
-    "AUROC_random_std_median": 0.0252,
-    "AUROC_random_std_max": 0.0252,
-    "AUROC_random_range_median": 0.0623,
-    "model_switch_across_seeds": 1
+    "AUROC_random_std_median": 0.0176,
+    "AUROC_random_std_max": 0.0586,
+    "AUROC_random_range_median": 0.0445,
+    "family_switch_across_seeds": 15
   }
 }
