@@ -19,6 +19,8 @@ Output (single composite PNG per figure, 600 dpi, English axes):
 """
 from __future__ import annotations
 
+import sys
+
 import json
 from pathlib import Path
 
@@ -139,6 +141,16 @@ def _load():
 
 # ===================================================================== Fig. 1
 def fig1() -> None:
+    """Figure 1 is produced by tools/make_fig1_bmc.py (BMC-spec redesign)."""
+    import subprocess
+    script = Path(__file__).resolve().parent / "tools" / "make_fig1_bmc.py"
+    if script.exists():
+        subprocess.run([sys.executable, str(script), str(ROOT / "figures")], check=True)
+        return
+    _fig1_legacy()
+
+
+def _fig1_legacy() -> None:
     fig, ax = plt.subplots(figsize=(7.2, 3.5))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 5)

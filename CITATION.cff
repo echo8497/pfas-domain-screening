@@ -1,12 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or the candidate list it releases, please cite both the archived release and the accompanying manuscript."
 title: "pfas-domain-screening: Criterion-dependent applicability-domain assessment of machine-learning models for PFAS bioactivity reveals a coverage gap between the labelled panel and replacement chemical space"
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/echo8497/pfas-domain-screening"
-doi: "10.5281/zenodo.24967305"
-url: "https://doi.org/10.5281/zenodo.24967305"
 abstract: >-
   Screens all 19,767 unique structures of the US EPA PFASSTRUCT V6 suspect list
   against a 26-endpoint PFAS bioactivity panel, quantifies how far the panel's
